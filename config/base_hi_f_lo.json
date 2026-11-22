@@ -1,6 +1,6 @@
 {
   "mode": "peer",
-  "id": "ba5e00201000",
+  "id": "ba5eff1000ff",
   "scouting": {
     "multicast": { "enabled": false },
     "gossip": { "enabled": false }
@@ -10,8 +10,8 @@
   },
   "connect": {
     "endpoints": [
-      "udp/10.0.20.21:7447?rel=1&mixed_rel=1&multistream=auto",
-      "udp/10.0.10.21:7447?rel=1&mixed_rel=1&multistream=auto"
+      "udp/rover.container.hi:7447?rel=1&mixed_rel=1&multistream=auto",
+      "udp/rover.container.lo:7447?rel=1&mixed_rel=1&multistream=auto"
     ],
     "exit_on_failure": false,
     "retry": {

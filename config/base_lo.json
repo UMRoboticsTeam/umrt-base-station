@@ -1,6 +1,6 @@
 {
   "mode": "peer",
-  "id": "ba5e001000",
+  "id": "ba5eff00ff",
   "timestamping": {
     "enabled": true,
     "drop_future_timestamp": false
@@ -11,12 +11,12 @@
   },
   "listen": {
     "endpoints": [
-      "udp/10.0.10.21:7447?rel=1&mixed_rel=1&multistream=auto"
+      "udp/base.container.lo:7447?rel=1&mixed_rel=1&multistream=auto"
     ]
   },
   "connect": {
     "endpoints": [
-      "udp/10.0.10.21:7447?rel=1&mixed_rel=1&multistream=auto"
+      "udp/rover.container.lo:7447?rel=1&mixed_rel=1&multistream=auto"
     ]
   },
   "plugins": {

@@ -1,6 +1,6 @@
 {
   "mode": "peer",
-  "id": "ba5e00302010",
+  "id": "ba5eff201000",
   "scouting": {
     "multicast": { "enabled": false },
     "gossip": { "enabled": false }
@@ -10,14 +10,13 @@
   },
   "connect": {
     "endpoints": [
-      "udp/10.0.30.21:7447?rel=1&mixed_rel=1&multistream=auto",
-      "udp/10.0.20.21:7447?rel=1&mixed_rel=1&multistream=auto",
-      "udp/10.0.10.21:7447?rel=1&mixed_rel=1&multistream=auto"
+      "udp/rover.container.hi?rel=1&mixed_rel=1&multistream=auto",
+      "udp/rover.container.lo?rel=1&mixed_rel=1&multistream=auto"
     ]
   },
   "plugins": {
     "ros2dds": {
-      "nodename": "base_lo_f_hi",
+      "nodename": "base_all",
       "ros_localhost_only": false,
       "allow": {
         "publishers": [

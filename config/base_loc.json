@@ -1,18 +1,17 @@
 {
   "mode": "peer",
-  "id": "ba5e00300000",
+  "id": "ba5eff30ffff",
   "scouting": {
     "multicast": { "enabled": false },
     "gossip": { "enabled": false }
   },
   "listen": {
     "endpoints": [
-      "udp/10.0.30.21:7447?rel=1&mixed_rel=1&multistream=auto"
+      "udp/base.container.loc:7447?rel=1&mixed_rel=1&multistream=auto"
     ]
   },
   "connect": {
     "endpoints": [
-      "udp/10.0.30.21:7447?rel=1&mixed_rel=1&multistream=auto"
     ]
   },
   "plugins": {

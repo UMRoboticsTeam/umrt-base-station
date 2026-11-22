@@ -7,8 +7,27 @@ services:
     tty: true
     init: true
     privileged: true
-    cap_add:
-      - NET_ADMIN
+    extra_hosts:
+      - "base.container.lo:10.0.10.41"
+      - "base.container.hi:10.10.10.41"
+      - "base.container.loc:10.20.10.41"
+      - "rover.container.lo:10.0.20.41"
+      - "rover.container.hi:10.10.20.41"
+      - "arm.container.lo:10.0.30.41"
+      - "arm.container.hi:10.10.30.41"
+      - "base.hi-antenna:10.99.10.0"
+      - "rover.hi-antenna:10.99.20.0"
+      - "rover.jetson.lo:10.0.20.0"
+      - "rover.jetson.hi:10.10.20.0"
+      - "base.lo-antenna:10.99.10.1"
+      - "rover.lo-antenna:10.99.20.1"
+      - "base.pc.lo:10.0.10.0"
+      - "base.pc.hi:10.10.10.0"
+      - "base.pc.loc:10.20.10.0"
+      - "arm.pc.lo:10.0.30.0"
+      - "arm.pc.hi:10.10.30.0"
+      - "base.switch:10.99.10.2"
+      - "rover.switch:10.99.20.2"
     environment:
       BOOT_FOXGLOVE:  true
       BOOT_JOYSTICK: true
@@ -24,7 +43,7 @@ services:
       - 0.0.0.0:8080:8080/tcp
     volumes:
       - "${RES_CONFIG_DIR:-./config}:/${BRIDGE_WORKSPACE:-/workspace/umrt-zenoh-bridge}/config"
-      - "${RES_MAPTILES_DIR:-../maptiles}:/maptiles"
+      # - "${RES_MAPTILES_DIR:-../maptiles}:/maptiles"
     devices:
       - "/dev/input:/dev/input"
     networks:
@@ -33,9 +52,11 @@ services:
       bridge_hi:
         ipv4_address: 10.0.20.21
       foxglove_local: {}
+      
 networks:
   foxglove_local:
     driver: bridge
+    
   bridge_lo:
     name: bridge_lo
     driver: ipvlan
@@ -47,6 +68,7 @@ networks:
       config:
         - subnet: 10.0.10.0/24
           gateway: 10.0.10.1
+          
   bridge_hi:
     name: bridge_hi
     driver: ipvlan
