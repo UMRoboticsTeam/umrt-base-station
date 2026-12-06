@@ -13,11 +13,7 @@ R_MON_ID=1
 
 # Docker StartFile Location
 DOCKER_LAUNCH_FILE="/path/to/dir/start.sh"
-<<<<<<< HEAD
 CONN_INTERFACE="<<NETWORK INTERFACE>>"
-=======
-CONN_INTERFACE="ens33"
->>>>>>> 73e0d5a (tmp)
 
 ##########################
 # openFoxglove
