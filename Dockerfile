@@ -50,6 +50,7 @@ RUN --mount=type=secret,id=apt_auth_conf,target=/etc/apt/auth.conf.d/umrt.conf \
 	ros-humble-image-transport \
 	ros-humble-image-transport-plugins \
 	ros-humble-joy \
+	ros-humble-joy-linux \
 	ros-humble-joy-teleop \
 	ros-humble-network-bridge \
 	ros-humble-rviz2 \

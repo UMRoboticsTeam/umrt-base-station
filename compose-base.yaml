@@ -1,7 +1,7 @@
 name: bridge_base_stack
 services:
   bridge_base:
-    image: "${BRIDGE_BASE_IMAGE:-ghcr.io/umroboticsteam/umrt-base-station:main}"
+    image: "${BRIDGE_BASE_IMAGE:-ghcr.io/umroboticsteam/umrt-basestation:umrt-zenoh}"
     container_name: bridge_base
     stdin_open: true
     tty: true
@@ -31,7 +31,11 @@ services:
     environment:
       BOOT_FOXGLOVE:  true
       BOOT_JOYSTICK: true
-      
+
+      JOY_SDL_MODE: true
+      # JOY_SDA_MODE IS FOR SWITCHING BETWEEN SDL2 VS THE LINUX KERNAL
+      # SDL SHOULD BE DISABLED FOR THE BASE STATION TO ALLOW FOR UDEV RULES TO FUNCTION PROPERLY
+
       BOOT_LO_NET: true
       BOOT_HI_NET: true
       BOOT_HI_F_LO_NET: true
@@ -43,20 +47,23 @@ services:
       - 0.0.0.0:8080:8080/tcp
     volumes:
       - "${RES_CONFIG_DIR:-./config}:/${BRIDGE_WORKSPACE:-/workspace/umrt-zenoh-bridge}/config"
+      - "./tmp/joystick_linux.yaml:/opt/ros/humble/share/umrt-arm-ros-firmware/config/joystick.yaml"
+      - "./tmp/joy_linux.launch.py:/opt/ros/humble/share/umrt-arm-ros-firmware/launch/joy.launch.py"
       # - "${RES_MAPTILES_DIR:-../maptiles}:/maptiles"
-    devices:
       - "/dev/input:/dev/input"
+    device_cgroup_rules:
+      - "c 13:* rwm"
     networks:
       bridge_lo:
         ipv4_address: 10.0.10.21
       bridge_hi:
         ipv4_address: 10.0.20.21
       foxglove_local: {}
-      
+
 networks:
   foxglove_local:
     driver: bridge
-    
+
   bridge_lo:
     name: bridge_lo
     driver: ipvlan
@@ -68,7 +75,7 @@ networks:
       config:
         - subnet: 10.0.10.0/24
           gateway: 10.0.10.1
-          
+
   bridge_hi:
     name: bridge_hi
     driver: ipvlan
