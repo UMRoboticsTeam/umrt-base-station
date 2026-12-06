@@ -1,0 +1,89 @@
+name: bridge_base_stack
+services:
+  bridge_base:
+    image: "${BRIDGE_BASE_IMAGE:-ghcr.io/umroboticsteam/umrt-basestation:umrt-zenoh}"
+    container_name: bridge_base
+    stdin_open: true
+    tty: true
+    init: true
+    privileged: true
+    extra_hosts:
+      - "base.container.lo:10.0.10.41"
+      - "base.container.hi:10.10.10.41"
+      - "base.container.loc:10.20.10.41"
+      - "rover.container.lo:10.0.20.41"
+      - "rover.container.hi:10.10.20.41"
+      - "arm.container.lo:10.0.30.41"
+      - "arm.container.hi:10.10.30.41"
+      - "base.hi-antenna:10.99.10.0"
+      - "rover.hi-antenna:10.99.20.0"
+      - "rover.jetson.lo:10.0.20.0"
+      - "rover.jetson.hi:10.10.20.0"
+      - "base.lo-antenna:10.99.10.1"
+      - "rover.lo-antenna:10.99.20.1"
+      - "base.pc.lo:10.0.10.0"
+      - "base.pc.hi:10.10.10.0"
+      - "base.pc.loc:10.20.10.0"
+      - "arm.pc.lo:10.0.30.0"
+      - "arm.pc.hi:10.10.30.0"
+      - "base.switch:10.99.10.2"
+      - "rover.switch:10.99.20.2"
+    environment:
+      BOOT_FOXGLOVE:  true
+      BOOT_JOYSTICK: true
+
+      JOY_SDL_MODE: true
+      # JOY_SDA_MODE IS FOR SWITCHING BETWEEN SDL2 VS THE LINUX KERNAL
+      # SDL SHOULD BE DISABLED FOR THE BASE STATION TO ALLOW FOR UDEV RULES TO FUNCTION PROPERLY
+
+      BOOT_LO_NET: true
+      BOOT_HI_NET: true
+      BOOT_HI_F_LO_NET: true
+      BOOT_LO_F_HI_NET: true
+      BOOT_LOC_NET: true
+      BOOT_ALL_NET: true
+    ports:
+      - "${FOXGLOVE_HOST_BIND:-0.0.0.0}:8765:8765/tcp"
+      - 0.0.0.0:8080:8080/tcp
+    volumes:
+      - "${RES_CONFIG_DIR:-./config}:/${BRIDGE_WORKSPACE:-/workspace/umrt-zenoh-bridge}/config"
+      - "./tmp/joystick_linux.yaml:/opt/ros/humble/share/umrt-arm-ros-firmware/config/joystick.yaml"
+      - "./tmp/joy_linux.launch.py:/opt/ros/humble/share/umrt-arm-ros-firmware/launch/joy.launch.py"
+      # - "${RES_MAPTILES_DIR:-../maptiles}:/maptiles"
+      - "/dev/input:/dev/input"
+    device_cgroup_rules:
+      - "c 13:* rwm"
+    networks:
+      bridge_lo:
+        ipv4_address: 10.0.10.21
+      bridge_hi:
+        ipv4_address: 10.0.20.21
+      foxglove_local: {}
+
+networks:
+  foxglove_local:
+    driver: bridge
+
+  bridge_lo:
+    name: bridge_lo
+    driver: ipvlan
+    driver_opts:
+      ipvlan_mode: l2
+      parent: ens33.10
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.0.10.0/24
+          gateway: 10.0.10.1
+
+  bridge_hi:
+    name: bridge_hi
+    driver: ipvlan
+    driver_opts:
+      ipvlan_mode: l2
+      parent: ens33.20
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.0.20.0/24
+          gateway: 10.0.20.1
